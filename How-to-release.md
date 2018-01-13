@@ -14,10 +14,28 @@ This page describes the process to release a new eclipse-cs version.
 6. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
 7. Commit/Push local changes to Git master branch
 8. Create release tag on latest commit, push tag to origin
-7. Upload update site archive to Sourceforge FRS - TBD
-8. Set new update site archive as default file download in Sourceforge Files section
-8. Upload update site binaries to Bintray - TBD
-9. Upload generated website to Sourceforge Web - TBD
-10. Update information in Eclipse Marketplace listing (mostly update to version). This is needed to make installs of the new version via Marketplace Client work.
-11. Uninstall eclipse-cs from Eclipse and re-install via Eclipse Marketplace
-12. Bonus: uninstall eclipse-cs and re-install via update site: `http:://eclipse-cs.sourceforge.net/update`
+9. Upload update site archive to Sourceforge FRS (requires permissions)  
+SFTP to `web.sourceforge.net` using your SF credentials  
+change directory to `/home/pfs/project/eclipse-cs/Eclipse Checkstyle Plug-in`  
+create a new directory for the new version  
+upload `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip` to that directory
+10. Set new update site archive as default file download in Sourceforge Files section (requires project admin privileges)  
+go to `https://sourceforge.net/projects/eclipse-cs/files/Eclipse%20Checkstyle%20Plug-in/`
+navigate into release folder
+press "i"-Button for the archive file and select as default download for all platforms. Save.
+11. Upload update site binaries to Bintray (requires permissions)  
+go to `https://bintray.com/eclipse-cs/eclipse-cs/update-site`
+navigate into new version, click "Upload files"
+input Target Repository Path `<version>`, add files (5) from local dir `net.sf.eclipsecs-updatesite/target/repository`, save changes
+input Target Repository Path `<version>/feature`, add files (2) from local dir `net.sf.eclipsecs-updatesite/target/repository/features`, save changes
+input Target Repository Path `<version>/plugins`, add files (8) from local dir `net.sf.eclipsecs-updatesite/target/repository/plugins`, save changes
+Bintray will notify about unpublished items, press "Publish"
+12. Upload generated website to Sourceforge Web (requires permissions)    
+SFTP to `web.sourceforge.net` using your SF credentials 
+change directory to `/home/project-web/eclipse-cs/htdocs`  
+upload contents of `/net.sf.eclipsecs.doc/target/website`
+13. Update information in Eclipse Marketplace listing, required for Marketplace installs (requires permissions)  
+Login, navigate to `https://marketplace.eclipse.org/content/checkstyle-plug`
+Press "Edit", update version number, save 
+14. Uninstall eclipse-cs from Eclipse and re-install via Eclipse Marketplace
+15. Bonus: uninstall eclipse-cs and re-install via update site: `http:://eclipse-cs.sourceforge.net/update`
