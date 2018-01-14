@@ -10,7 +10,7 @@ This page describes how to update eclipse-cs to use a new Checkstyle core versio
 2. Download matching Checkstyle sources zip: `checkstyle-X.X-src.zip`
 3. Copy both files to `<eclipse-cs-repo-dir>/net.sf.eclipsecs.checkstyle`
 4. Update OSGI manifest (bundle classpath) `<eclipse-cs-repo-dir>/net.sf.eclipsecs.checkstyle/META-INF/MANIFEST.MF` to reference the new `checkstyle-X.X-all.jar`
-5. Update the project classpath by addint the checkstyle-X.X-src.zip as source attachment to the checkstyle-X.X-all.jar
+5. Update the project classpath by adding the checkstyle-X.X-src.zip as source attachment to the checkstyle-X.X-all.jar
 6. Remove the old `checkstyle-X.X-all.jar` and `checkstyle-X.X-src.zip`
 7. Check projects `net.sf.eclipsecs.core` and `net.sf.eclipsecs.ui` for compile errors due to potential Checkstyle API changes. Make required changes if necessary.
 8. Open Checkstyle release notes (`http://checkstyle.sourceforge.net/releasenotes.html`) in webbrowser check all listed changes between the previously used Checkstyle version and the new version for changes relevant to eclipse-cs metadata
