@@ -8,9 +8,9 @@ This page describes the process to release a new eclipse-cs version.
 # Prepare and build release
 1. Update the plugin/project versions to the new target version. Run `mvn tycho-versions:set-version -DnewVersion="X.X.X-SNAPSHOT"` in root directory.
 2. Search workspace for remaining references to the previous release version, likely the source feature in `net.sf.eclipsecs-updatesite/category.xml` will need to be updated
-3. Update `<eclipse-cs-repo-dir>/net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
-4. Create a new release notes partial page under `<eclipse-cs-repo-dir>/net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.  
-Add the new release notes page in `<eclipse-cs-repo-dir>/net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
+3. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
+4. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.  
+Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
 5. Build eclipse-cs locally, run `mvn package` in root directory
 6. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
 7. Commit/Push local changes to Git master branch
@@ -58,7 +58,7 @@ This is needed to make the new version visible and installable via the Eclipse M
    
 1. SFTP to `web.sourceforge.net` using your SF credentials 
 2. Change directory to `/home/project-web/eclipse-cs/htdocs`  
-3. upload contents of `/net.sf.eclipsecs.doc/target/website`
+3. upload contents of `net.sf.eclipsecs.doc/target/website`
 
 # Test installations
 
