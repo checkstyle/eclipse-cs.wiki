@@ -11,9 +11,9 @@ This page describes the process to release a new eclipse-cs version.
 3. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
 4. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.  
 Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
-5. Build eclipse-cs locally, run `mvn package` in root directory
+5. Build eclipse-cs locally, run `mvn package` in root directory - this will also update the website content in project root `docs`
 6. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
-7. Commit/Push local changes to Git master branch
+7. Commit/Push local changes to Git master branch, this will also publish the project website (`docs` folder)
 8. Create release tag on latest commit, push tag to origin
 
 # Publish update site archive binary 
@@ -54,11 +54,7 @@ This is needed to make the new version visible and installable via the Eclipse M
 
 # Update project website 
 
-**Requires permission**
-   
-1. SFTP to `web.sourceforge.net` using your SF credentials 
-2. Change directory to `/home/project-web/eclipse-cs/htdocs`  
-3. upload contents of `net.sf.eclipsecs.doc/target/website`
+This is now already covered by the "prepare and build release" step (items 5 and 7)
 
 # Test installations
 
