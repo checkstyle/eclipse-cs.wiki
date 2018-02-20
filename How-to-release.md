@@ -4,44 +4,33 @@ This page describes the process to release a new eclipse-cs version.
 * eclipse-cs Git repo is cloned
 * eclipse-cs projects are imported into an Eclipse workspace (PDE recommended)
 * project can be built locally with Maven
+* all PRs intended for the release have been merged to master
 
-# Prepare and build release
-1. Update the plugin/project versions to the new target version. Run `mvn tycho-versions:set-version -DnewVersion="X.X.X-SNAPSHOT"` in root directory.
-2. Search workspace for remaining references to the previous release version, likely the source feature in `net.sf.eclipsecs-updatesite/category.xml` will need to be updated
-3. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
-4. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.  
+# Prepare and test release build
+1. Check out eclipse-cs master branch
+2. Update the plugin/project versions to the new target version. Run `mvn tycho-versions:set-version -DnewVersion="X.X.X-SNAPSHOT"` in root directory.
+3. Search workspace for remaining references to the previous release version, likely the source feature in `net.sf.eclipsecs-updatesite/category.xml` will need to be updated
+4. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
+5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.  
 Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
-5. Build eclipse-cs locally, run `mvn package` in root directory - this will also update the website content in project root `docs`
-6. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
+6. Build eclipse-cs locally, run `mvn package` in root directory - this will also update the website content in project root `docs`
+7. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
+
+***
+
+# Deploy binaries to bintray
+
+**Requires permissions on Bintray to the eclipse-cs organisation**
+**Requires this setup in your Maven `settings.xml` (see below)**
+**Deploying to Sourceforge has been discontinued**
+
+1. Run `mvn deploy -Pbintray` in the project root
+2. Got to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive#files/update-site-archive and add the update site archive file to the download list (Actions -> Show in download list)
+
+# Commit/Push local changes to master
+
 7. Commit/Push local changes to Git master branch, this will also publish the project website (`docs` folder)
 8. Create release tag on latest commit, push tag to origin
-
-# Publish update site archive binary 
-
-**Requires "Release Technician" privileges on Sourceforge**
-
-1. SFTP to `web.sourceforge.net` using your SF credentials  
-2. Change directory to `/home/pfs/project/eclipse-cs/Eclipse Checkstyle Plug-in`  
-3. Create a new directory for the new version  
-4. Upload `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip` to that directory
-
-## Set new update site archive as default file download 
-
-1. Go to `https://sourceforge.net/projects/eclipse-cs/files/Eclipse%20Checkstyle%20Plug-in/`
-2. Navigate into release folder
-3. press "i"-Button for the archive file and select as default download for all platforms. Save.
-
-# Publish update site
-
-**Requires permission for "eclipse-cs" organisation on Bintray**
-
-1. Go to `https://bintray.com/eclipse-cs/eclipse-cs/update-site`
-2. Create a new version
-3. Navigate into new version, click "Upload files"
-4. input "Target Repository Path" `<version>`, add files (5) from local dir `net.sf.eclipsecs-updatesite/target/repository`, save changes
-5. Input "Target Repository Path" `<version>/feature`, add files (2) from local dir `net.sf.eclipsecs-updatesite/target/repository/features`, save changes
-6. input "Target Repository Path" `<version>/plugins`, add files (8) from local dir `net.sf.eclipsecs-updatesite/target/repository/plugins`, save changes
-7. Bintray will notify about unpublished items, press "Publish"
 
 ## Update Eclipse Marketplace listing
 
@@ -52,11 +41,50 @@ This is needed to make the new version visible and installable via the Eclipse M
 1. Navigate to `https://marketplace.eclipse.org/content/checkstyle-plug`, Log in
 2. Press "Edit", update version number or other information as necessary, save 
 
-# Update project website 
-
-This is now already covered by the "prepare and build release" step (items 5 and 7)
-
 # Test installations
 
 1. Uninstall eclipse-cs from Eclipse and re-install via Eclipse Marketplace
 2. Bonus: uninstall eclipse-cs and re-install via update site: `http:://eclipse-cs.sourceforge.net/update`
+
+# Appendix: Maven `settings.xml` for automated deployment of binaries
+
+```
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" 
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+      xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <servers>
+	<server>
+	    <id>bintray</id>
+	    <username>YourBintrayAccount</username>
+	    <password>YourBintrayApiToken</password> <!-- Get it here: https://bintray.com/profile/edit (section API Key) -->
+	</server>
+    </servers>
+	  
+    <profiles>
+        <profile>
+	    <id>bintray</id>
+            <repositories>
+                <repository>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <id>central</id>
+                    <name>bintray</name>
+                    <url>http://jcenter.bintray.com</url>
+                </repository>
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                    <id>central</id>
+                    <name>bintray-plugins</name>
+                    <url>http://jcenter.bintray.com</url>
+                </pluginRepository>		
+            </pluginRepositories>
+        </profile>
+    </profiles>
+</settings>
+```
