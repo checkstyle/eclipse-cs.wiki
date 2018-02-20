@@ -27,7 +27,7 @@ Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/relea
 **Deploying to Sourceforge has been discontinued**
 
 1. Run `mvn deploy -Pbintray` in the project root
-2. Got to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive#files/update-site-archive and add the update site archive file to the download list (Actions -> Show in download list)
+2. Got to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (->Files->update-site-archive) and add the update site archive file to the download list (Actions -> Show in download list)
 
 # Commit/Push local changes to master
 
