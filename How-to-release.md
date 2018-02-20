@@ -32,7 +32,7 @@ Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/relea
 7. Commit/Push local changes to Git master branch, this will also publish the project website (`docs` folder)
 8. Create release tag on latest commit, push tag to origin
 
-## Update Eclipse Marketplace listing
+# Update Eclipse Marketplace listing
 
 **Requires permission for the listing**
 
@@ -46,7 +46,9 @@ This is needed to make the new version visible and installable via the Eclipse M
 1. Uninstall eclipse-cs from Eclipse and re-install via Eclipse Marketplace
 2. Bonus: uninstall eclipse-cs and re-install via update site: `http:://eclipse-cs.sourceforge.net/update`
 
-# Appendix: Maven `settings.xml` for automated deployment of binaries
+# Appendix: Maven `settings.xml`
+
+Needed for automated deployment of binaries to Bintray
 
 ```
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" 
