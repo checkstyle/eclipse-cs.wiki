@@ -21,7 +21,9 @@ Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/relea
 # Deploy binaries to bintray
 
 **Requires permissions on Bintray to the eclipse-cs organisation**
+
 **Requires this setup in your Maven `settings.xml` (see below)**
+
 **Deploying to Sourceforge has been discontinued**
 
 1. Run `mvn deploy -Pbintray` in the project root
