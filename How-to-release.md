@@ -22,7 +22,7 @@ Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/relea
 
 **Requires permissions on Bintray to the eclipse-cs organisation**
 
-**Requires this setup in your Maven `settings.xml` (see below)**
+**Requires setup in your Maven `settings.xml` (see below)**
 
 **Deploying to Sourceforge has been discontinued**
 
