@@ -26,8 +26,9 @@ Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/relea
 
 **Deploying to Sourceforge has been discontinued**
 
-1. Run `mvn deploy -Pbintray` in the project root
-2. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (->Files->update-site-archive) and add the update site archive file to the download list (Actions -> Show in download list)
+1. Make sure you have the [[bintray profile and API key|Bintray Maven settings]] in your settings.xml.
+2. Run `mvn deploy -Pbintray` in the project root
+3. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (->Files->update-site-archive) and add the update site archive file to the download list (Actions -> Show in download list)
 
 # Commit/Push local changes to master
 
@@ -47,48 +48,3 @@ This is needed to make the new version visible and installable via the Eclipse M
 
 1. Uninstall eclipse-cs from Eclipse and re-install via Eclipse Marketplace
 2. Bonus: uninstall eclipse-cs and re-install via update site: `http:://eclipse-cs.sourceforge.net/update`
-
-# Appendix: Maven `settings.xml`
-
-Needed for automated deployment of binaries to Bintray
-
-```
-<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" 
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-      xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
-
-    <servers>
-	<server>
-	    <id>bintray</id>
-	    <username>YourBintrayAccount</username>
-	    <password>YourBintrayApiToken</password> <!-- Get it here: https://bintray.com/profile/edit (section API Key) -->
-	</server>
-    </servers>
-	  
-    <profiles>
-        <profile>
-	    <id>bintray</id>
-            <repositories>
-                <repository>
-                    <snapshots>
-                        <enabled>false</enabled>
-                    </snapshots>
-                    <id>central</id>
-                    <name>bintray</name>
-                    <url>http://jcenter.bintray.com</url>
-                </repository>
-            </repositories>
-            <pluginRepositories>
-                <pluginRepository>
-                    <snapshots>
-                        <enabled>false</enabled>
-                    </snapshots>
-                    <id>central</id>
-                    <name>bintray-plugins</name>
-                    <url>http://jcenter.bintray.com</url>
-                </pluginRepository>		
-            </pluginRepositories>
-        </profile>
-    </profiles>
-</settings>
-```
