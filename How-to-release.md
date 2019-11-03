@@ -39,10 +39,10 @@ Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/relea
 
 This is needed to make the new version visible and installable via the Eclipse Marketplace
 
-1. Go to `https://marketplace.eclipse.org/content/checkstyle-plug`, Log in
+1. Go to https://marketplace.eclipse.org/content/checkstyle-plug, Log in
 2. Press "Edit", update version number or other information as necessary, save 
 
 # Test installations
 
 1. Uninstall eclipse-cs from Eclipse and re-install via Eclipse Marketplace
-2. Bonus: uninstall eclipse-cs and re-install via update site: `http:://eclipse-cs.sourceforge.net/update`
+2. Bonus: uninstall eclipse-cs and re-install via update site: https://eclipse-cs.sourceforge.net/update
