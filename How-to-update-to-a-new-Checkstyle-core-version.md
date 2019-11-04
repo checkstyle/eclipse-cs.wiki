@@ -21,4 +21,4 @@ This page describes how to update eclipse-cs to use a new Checkstyle core versio
 ### Update meta data
 1. Open [Checkstyle Release Notes](http://checkstyle.sourceforge.net/releasenotes.html) in webbrowser, and check all listed changes between the previously used Checkstyle version and the new version for changes relevant to eclipse-cs metadata.
 2. Update the eclipse-cs metadata in `<eclipse-cs-repo-dir>/net.sf.eclipsecs.checkstyle/metadata`. The metadata is used by the eclipse-cs configuration editor to configure all available checks and their potential options via UI.
-3. Requires PDE: Start a runtime workspace (a new eclipse workspace using the eclipse-cs plugin projects) and test the changes.
+3. Requires PDE: Start a runtime workspace (a new eclipse workspace using the eclipse-cs plugin projects) and test the changes. (TODO!!!: explain how exactly to do this, I do not know now)
