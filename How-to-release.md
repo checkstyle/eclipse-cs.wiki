@@ -26,7 +26,7 @@ Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/relea
 
 1. Make sure you have the [[bintray profile and API key|Bintray Maven settings]] in your settings.xml.
 2. Run `mvn deploy -Pbintray` in the project root (takes about 8 min)
-3. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> find folder "update-site-archive", [link](https://bintray.com/beta/#/eclipse-cs/eclipse-cs/update-site-archive?tab=files)) and add the update site archive file to the download list (Actions -> Show in download list)
+3. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> find folder "update-site-archive", [link](https://bintray.com/beta/#/eclipse-cs/eclipse-cs/update-site-archive?tab=files)) and add the update site archive file to the download list (most right column "Actions" -> "Show in download list")
 
 # Commit/Push local changes to master
 
