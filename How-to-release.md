@@ -45,4 +45,4 @@ This is needed to make the new version visible and installable via the Eclipse M
 # Test installations
 
 1. Uninstall eclipse-cs from Eclipse and re-install via Eclipse Marketplace
-2. Bonus: uninstall eclipse-cs and re-install via update site: `http://eclipse-cs.sourceforge.net/update`
+2. Uninstall eclipse-cs and re-install via update site: `http://eclipse-cs.sourceforge.net/update`
