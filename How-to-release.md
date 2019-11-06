@@ -47,6 +47,9 @@ git tag 8.XX.0
 git push origin --tags
 ```
 9. close milestone at https://github.com/checkstyle/eclipse-cs/milestones and create new milestone 
+10. Open at https://github.com/checkstyle/eclipse-cs/releases latest tag, press "Edit Tag", 
+put in Description link `https://checkstyle.org/eclipse-cs/#!/releasenotes`
+press "Publish Release".
 
 # Update Eclipse Marketplace listing
 
