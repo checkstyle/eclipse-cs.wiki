@@ -7,7 +7,12 @@ This page describes the process to release a new eclipse-cs version.
 * all PRs intended for the release have been merged to master
 
 # Prepare and test release build
-1. Check out eclipse-cs master branch
+1. Check out eclipse-cs master branch. Prepare env variables:
+```
+PREV_RELEASE=$(xmlstarlet sel -N pom=http://maven.apache.org/POM/4.0.0 \
+           -t -m pom:project -v pom:version pom.xml | sed "s/-SNAPSHOT//")
+```
+set variable `export RELEASE=` to planned/new release version. 
 2. Update the plugin/project versions to the new target version. Run `mvn tycho-versions:set-version -DnewVersion="8.X.0-SNAPSHOT"` in root directory.
 3. ~Search workspace for remaining references to the previous release version, likely the source feature in `net.sf.eclipsecs-updatesite/category.xml` will need to be updated~
 4. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
