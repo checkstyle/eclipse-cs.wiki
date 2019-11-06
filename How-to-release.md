@@ -46,6 +46,7 @@ git push origin master
 git tag 8.XX.0
 git push origin --tags
 ```
+9. close milestone at https://github.com/checkstyle/eclipse-cs/milestones and create new milestone 
 
 # Update Eclipse Marketplace listing
 
