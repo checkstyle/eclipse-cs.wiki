@@ -31,7 +31,7 @@ This page describes the process to release a new eclipse-cs version.
 
 1. Make sure you have the [[bintray profile and API key|Bintray Maven settings]] in your settings.xml.
 2. Run `mvn deploy -Pbintray` in the project root (takes about 8 min)
-3. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> find folder "update-site-archive") and add the update site archive file to the download list (most right column "Actions" -> "Show in download list")
+3. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> go to latest page in pagination, find folder "update-site-archive") , find recent uploaded file and add the update site archive file to the download list (most right column "Actions" -> "Show in download list")
 
 # Commit/Push local changes to master
 
