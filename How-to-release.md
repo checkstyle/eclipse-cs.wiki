@@ -13,7 +13,8 @@ This page describes the process to release a new eclipse-cs version.
 4. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
 5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.
 ```
-cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.XX.0/ net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.XX.0
+cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.PREV_RELEASE.0/ \
+      net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.NEW_RELEASE.0
 # do manual modification of file
 ```
 Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
