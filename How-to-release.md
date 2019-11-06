@@ -11,7 +11,11 @@ This page describes the process to release a new eclipse-cs version.
 2. Update the plugin/project versions to the new target version. Run `mvn tycho-versions:set-version -DnewVersion="8.X.0-SNAPSHOT"` in root directory.
 3. ~Search workspace for remaining references to the previous release version, likely the source feature in `net.sf.eclipsecs-updatesite/category.xml` will need to be updated~
 4. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
-5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.  
+5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.
+```
+cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.XX.0/ net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.XX.0
+# do manual modification of file
+```
 Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
 6. Build eclipse-cs locally, run `mvn package` in root directory - this will also update the website content in project root `docs`
 7. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
@@ -31,7 +35,14 @@ Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/relea
 # Commit/Push local changes to master
 
 7. Commit/Push local changes to Git master branch, this will also publish the project website (`docs` folder)
-8. Create release tag on latest commit, push tag to origin
+```
+git push origin master
+```
+8. Create release tag on latest commit, push tag to origin:
+```
+git tag 8.XX.0
+git push origin --tags
+```
 
 # Update Eclipse Marketplace listing
 
@@ -45,4 +56,4 @@ This is needed to make the new version visible and installable via the Eclipse M
 # Test installations
 
 1. Uninstall eclipse-cs from Eclipse and re-install via Eclipse Marketplace
-2. Uninstall eclipse-cs and re-install via update site: `http://eclipse-cs.sourceforge.net/update`
+2. Uninstall eclipse-cs and re-install via update site: `https://checkstyle.org/eclipse-cs/update`
