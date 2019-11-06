@@ -12,14 +12,14 @@ This page describes the process to release a new eclipse-cs version.
 3. ~Search workspace for remaining references to the previous release version, likely the source feature in `net.sf.eclipsecs-updatesite/category.xml` will need to be updated~
 4. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
 5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.
-```
-cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.PREV_RELEASE.0/ \
+    ```
+    cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.PREV_RELEASE.0/ \
       net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.NEW_RELEASE.0
-# do manual modification of file
-```
-Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
-6. Build eclipse-cs locally, run `mvn package` in root directory - this will also update the website content in project root `docs`
-7. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
+    # do manual modification of file
+    ```
+6. Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
+7. Build eclipse-cs locally, run `mvn package` in root directory - this will also update the website content in project root `docs`
+8. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
 
 ***
 
