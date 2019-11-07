@@ -13,7 +13,7 @@ This page describes the process to release a new eclipse-cs version.
            -t -m pom:project -v pom:version pom.xml | sed "s/-SNAPSHOT//")
     ```
     set variable `export RELEASE=` to planned/new release version. 
-2. Update the plugin/project versions to the new target version. Run `mvn tycho-versions:set-version -DnewVersion="8.X.0-SNAPSHOT"` in root directory.
+2. Update the plugin/project versions to the new target version. Run `mvn tycho-versions:set-version -DnewVersion="$RELEASE-SNAPSHOT"` in root directory.
 3. ~Search workspace for remaining references to the previous release version, likely the source feature in `net.sf.eclipsecs-updatesite/category.xml` will need to be updated~
 4. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
 5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.
