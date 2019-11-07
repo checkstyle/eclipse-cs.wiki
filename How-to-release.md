@@ -27,6 +27,16 @@ This page describes the process to release a new eclipse-cs version.
     # do manual modification of file
     ```
 6. Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
+    ```
+    cat <<EOT > /tmp/add-to-release.json
+      {
+        "version": "Release ${RELEASE}",
+        "template": "partials/releases/${RELEASE}/release_notes.html",
+        "open": true
+      },
+    EOT
+    sed -i "/\[/r /tmp/add-to-release.json" net.sf.eclipsecs.doc/src/main/resources/releases.json
+    ```
 7. Build eclipse-cs locally, run `mvn package` in root directory - this will also update the website content in project root `docs`
 8. Test installation and basic functionality of the update site archive `net.sf.eclipsecs-updatesite/target/net.sf.eclipsecs-updatesite_X.X.X.YYYYmmDDHHMM.zip`
 
