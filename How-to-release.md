@@ -47,12 +47,12 @@ This page describes the process to release a new eclipse-cs version.
 7. Commit/Push local changes to Git master branch, this will also publish the project website (`docs` folder)
 ```
 git add .
-git commit -m "config: release 8.XX.0"
+git commit -m "config: release ${RELEASE}"
 git push origin master
 ```
 8. Create release tag on latest commit, push tag to origin:
 ```
-git tag 8.XX.0
+git tag $RELEASE
 git push origin --tags
 ```
 9. close milestone at https://github.com/checkstyle/eclipse-cs/milestones and create new milestone 
