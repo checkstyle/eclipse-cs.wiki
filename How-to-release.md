@@ -22,8 +22,8 @@ This page describes the process to release a new eclipse-cs version.
     ```
 5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.
     ```
-    cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.PREV_RELEASE.0/ \
-      net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.NEW_RELEASE.0
+    cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/${PREV_RELEASE}/ \
+  net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}
     # do manual modification of file
     ```
 6. Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
