@@ -16,6 +16,10 @@ This page describes the process to release a new eclipse-cs version.
 2. Update the plugin/project versions to the new target version. Run `mvn tycho-versions:set-version -DnewVersion="${RELEASE}-SNAPSHOT"` in root directory.
 3. ~Search workspace for remaining references to the previous release version, likely the source feature in `net.sf.eclipsecs-updatesite/category.xml` will need to be updated~
 4. Update `net.sf.eclipsecs.doc/src/main/resources/partials/index.html` to reflect new release version and potentially the upgraded Checkstyle core version
+    ```
+    sed -i "s/Latest release ${PREV_RELEASE}/Latest release ${RELEASE}/" net.sf.eclipsecs.doc/src/main/resources/partials/index.html
+    sed -i "s/based on Checkstyle ${PREV_RELEASE%.*}/based on Checkstyle ${RELEASE%.*}/" net.sf.eclipsecs.doc/src/main/resources/partials/index.html
+    ```
 5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.
     ```
     cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/8.PREV_RELEASE.0/ \
