@@ -27,9 +27,8 @@ This page describes the process to release a new eclipse-cs version.
       net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}
 
     RELEASE_NOTES=$(git log --pretty=oneline --abbrev-commit $(git rev-list --tags --max-count=1)..HEAD    | grep -vE "minor|doc|config|maven-release-plugin" | sed 's/^....... //' | sed 's/^/        <li>/g' | sed 's/$/<\/li>/g')
-    #sed -i 's/###CONTENT###/$RELEASE_NOTES' net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}/release_notes.html
     git log --pretty=oneline --abbrev-commit $(git rev-list --tags --max-count=1)..HEAD    | grep -vE "minor|doc|config|maven-release-plugin" | sed 's/^....... //' | sed 's/^/        <li>/g' | sed 's/$/<\/li>/g' > /tmp/release-notes-content.txt
-    sed -i "/###CONTENT###/r /tmp/release-notes-content.txt" net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}/release_notes.html
+    sed -i -e "/###CONTENT###/r /tmp/release-notes-content.txt" -e '/###CONTENT###/d' net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}/release_notes.html
     # do manual modification of file or verify content
     ```
 6. Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
