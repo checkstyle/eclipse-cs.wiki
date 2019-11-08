@@ -22,8 +22,12 @@ This page describes the process to release a new eclipse-cs version.
     ```
 5. Create a new release notes partial page under `net.sf.eclipsecs.doc/src/main/resources/partials/releases/` and fill it accordingly.
     ```
-    cp -r net.sf.eclipsecs.doc/src/main/resources/partials/releases/${PREV_RELEASE}/ \
+    mkdir net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}
+    cp -r net.sf.eclipsecs.doc/src/main/templates/release_notes.html \
       net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}
+
+    RELEASE_NOTES=$(git log --pretty=oneline --abbrev-commit $(git rev-list --tags --max-count=1)..HEAD    | grep -vE "minor|doc|config|maven-release-plugin" | sed 's/^....... //' | sed 's/^/        <li>/g' | sed 's/$/<\/li>/g')
+    #sed -i 's/###CONTENT###/$RELEASE_NOTES' net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}/release_notes.html
     # do manual modification of file
     ```
 6. Add the new release notes page in `net.sf.eclipsecs.doc/src/main/resources/releases.json`. Only set the latest few releases to "initially opened".
