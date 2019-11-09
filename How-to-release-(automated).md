@@ -18,6 +18,7 @@ put in Description link `https://checkstyle.org/eclipse-cs/#!/releasenotes`
 press "Publish Release".
 
 ```
+RELEASE=???
 FUTURE_RELEASE=???
 TKN=$(cat ~/.m2/token-checkstyle.txt)
 
