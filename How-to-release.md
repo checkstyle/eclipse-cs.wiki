@@ -26,7 +26,6 @@ This page describes the process to release a new eclipse-cs version.
     cp -r net.sf.eclipsecs.doc/src/main/templates/release_notes.html \
       net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}
 
-    RELEASE_NOTES=$(git log --pretty=oneline --abbrev-commit $(git rev-list --tags --max-count=1)..HEAD    | grep -vE "minor|doc|config|maven-release-plugin" | sed 's/^....... //' | sed 's/^/        <li>/g' | sed 's/$/<\/li>/g')
     git log --pretty=oneline --abbrev-commit $(git rev-list --tags --max-count=1)..HEAD    | grep -vE "minor|doc|config|maven-release-plugin" | sed 's/^....... //' | sed 's/^/        <li>/g' | sed 's/$/<\/li>/g' > /tmp/release-notes-content.txt
     sed -i -e "/###CONTENT###/r /tmp/release-notes-content.txt" -e '/###CONTENT###/d' net.sf.eclipsecs.doc/src/main/resources/partials/releases/${RELEASE}/release_notes.html
     # do manual modification of file or verify content
