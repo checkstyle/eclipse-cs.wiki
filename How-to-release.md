@@ -82,7 +82,7 @@ press "Publish Release".
 This is needed to make the new version visible and installable via the Eclipse Marketplace
 
 1. Go to https://marketplace.eclipse.org/content/checkstyle-plug, Log in
-2. Press "Edit", update version number or other information as necessary, save 
+2. Press "Edit", update version number or other information as necessary, press "Save" 
 
 # Test installations
 
