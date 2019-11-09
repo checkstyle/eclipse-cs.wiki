@@ -18,6 +18,7 @@ put in Description link `https://checkstyle.org/eclipse-cs/#!/releasenotes`
 press "Publish Release".
 
 ```
+FUTURE_RELEASE=???
 TKN=$(cat ~/.m2/token-checkstyle.txt)
 
 # undraft release
@@ -42,7 +43,7 @@ curl -i -H "Authorization: token $TKN" \
 
 # create new milestone 
 curl -i -H "Authorization: token $TKN" \
-  -d "{ \"title\": \"$RELEASE\", \
+  -d "{ \"title\": \"$FUTURE_RELEASE\", \
         \"state\": \"open\", \
         \"description\": \"\", \
         \"due_on\": \"\", \
