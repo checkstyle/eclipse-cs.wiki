@@ -10,7 +10,8 @@ This page describes the process to release a new eclipse-cs version.
 1. Execute (takes about 8 min): `./release.sh X.XX.0`
 
 # Still manual but should be automated
-2. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> go to latest page in pagination, find folder "update-site-archive") , find recent uploaded file and add the update site archive file to the download list (most right column "Actions" -> "Show in download list")
+2. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> go to latest page in pagination, find folder "update-site-archive") , find recent uploaded file and add the update site archive file to the download list (most right column "Actions" -> "Show in download list").
+API: https://bintray.com/docs/api/#_file_in_download_list
 
 3. close milestone at https://github.com/checkstyle/eclipse-cs/milestones and create new milestone 
 Open at https://github.com/checkstyle/eclipse-cs/releases latest tag, press "Edit Tag", 
