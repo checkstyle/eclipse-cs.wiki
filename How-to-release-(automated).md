@@ -30,7 +30,7 @@ curl -i -H "Authorization: token $TKN" \
         \"draft\": false,   \"prerelease\": false }" \
   -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/releases/$RELEASE_ID
 
-# close previos milestone
+# close previous milestone
 MILESTONE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$RELEASE | jq ".number")
 curl -i -H "Authorization: token $TKN" \
   -d "{ \"state\": \"closed\" }" \
