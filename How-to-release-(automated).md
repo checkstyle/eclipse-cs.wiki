@@ -24,13 +24,11 @@ FUTURE_RELEASE=???
 TKN=$(cat ~/.m2/token-checkstyle.txt)
 
 # undraft release
+RELEASE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/releases/tags/$RELEASE | jq ".id")
 curl -i -H "Authorization: token $TKN" \
-  -d "{ \"tag_name\": \"$RELEASE\", \
-        \"target_commitish\": \"master\", \
-        \"name\": \"\", \
-        \"body\": \"https://checkstyle.org/eclipse-cs/#\!/releasenotes\", \
+  -d "{ \"body\": \"https://checkstyle.org/eclipse-cs/#\!/releasenotes\", \
         \"draft\": false,   \"prerelease\": false }" \
-  -X POST https://api.github.com/repos/checkstyle/eclipse-cs/releases
+  -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/releases/$RELEASE_ID
 
 # close previos milestone
 MILESTONE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$RELEASE | jq ".number")
