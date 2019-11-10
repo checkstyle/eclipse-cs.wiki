@@ -38,7 +38,7 @@ curl -i -H "Authorization: token $TKN" \
   -d "{ \"title\": \"$RELEASE\", \
         \"state\": \"open\", \
         \"description\": \"\", \
-        \"due_on\": \"\", \
+        \"due_on\": \"\" \
         }" \
   -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/milestones/MILESTONE_ID
 
@@ -48,7 +48,7 @@ curl -i -H "Authorization: token $TKN" \
   -d "{ \"title\": \"$FUTURE_RELEASE\", \
         \"state\": \"open\", \
         \"description\": \"\", \
-        \"due_on\": \"\", \
+        \"due_on\": \"\" \
         }" \
   -X POST https://api.github.com/repos/checkstyle/eclipse-cs/milestones
 
