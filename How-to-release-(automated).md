@@ -40,7 +40,7 @@ curl -i -H "Authorization: token $TKN" \
         \"description\": \"\", \
         \"due_on\": \"\" \
         }" \
-  -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/milestones/MILESTONE_ID
+  -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$MILESTONE_ID
 
 
 # create new milestone 
