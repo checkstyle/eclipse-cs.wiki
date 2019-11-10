@@ -28,18 +28,14 @@ curl -i -H "Authorization: token $TKN" \
   -d "{ \"tag_name\": \"$RELEASE\", \
         \"target_commitish\": \"master\", \
         \"name\": \"\", \
-        \"body\": \"https://checkstyle.org/eclipse-cs/#!/releasenotes\", \
+        \"body\": \"https://checkstyle.org/eclipse-cs/#\!/releasenotes\", \
         \"draft\": false,   \"prerelease\": false }" \
   -X POST https://api.github.com/repos/checkstyle/eclipse-cs/releases
 
 # close previos milestone
-MILESTONE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$RELEASE | jq ".id")
+MILESTONE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$RELEASE | jq ".number")
 curl -i -H "Authorization: token $TKN" \
-  -d "{ \"title\": \"$RELEASE\", \
-        \"state\": \"open\", \
-        \"description\": \"\", \
-        \"due_on\": \"\" \
-        }" \
+  -d "{ \"state\": \"closed\" }" \
   -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$MILESTONE_ID
 
 
@@ -47,8 +43,7 @@ curl -i -H "Authorization: token $TKN" \
 curl -i -H "Authorization: token $TKN" \
   -d "{ \"title\": \"$FUTURE_RELEASE\", \
         \"state\": \"open\", \
-        \"description\": \"\", \
-        \"due_on\": \"\" \
+        \"description\": \"\" \
         }" \
   -X POST https://api.github.com/repos/checkstyle/eclipse-cs/milestones
 
