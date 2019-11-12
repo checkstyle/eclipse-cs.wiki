@@ -13,39 +13,6 @@ This page describes the process to release a new eclipse-cs version.
 2. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> go to latest page in pagination, find folder "update-site-archive") , find recent uploaded file and add the update site archive file to the download list (most right column "Actions" -> "Show in download list").
 API: https://bintray.com/docs/api/#_file_in_download_list
 
-3. close milestone at https://github.com/checkstyle/eclipse-cs/milestones and create new milestone 
-Open at https://github.com/checkstyle/eclipse-cs/releases latest tag, press "Edit Tag", 
-put in Description link `https://checkstyle.org/eclipse-cs/#!/releasenotes`
-press "Publish Release".
-
-```
-RELEASE=???
-FUTURE_RELEASE=???
-TKN=$(cat ~/.m2/token-checkstyle.txt)
-
-# create release based on tag
-curl -i -H "Authorization: token $TKN" \
-  -d "{ \"tag_name\": \"$RELEASE\", \"body\": \"https://checkstyle.org/eclipse-cs/#"\!"/releasenotes/\", \
-        \"draft\": false,   \"prerelease\": false }" \
-  -X POST https://api.github.com/repos/checkstyle/eclipse-cs/releases
-
-# close previous milestone
-MILESTONE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/milestones?state=open | jq ".[0] | .number")
-curl -i -H "Authorization: token $TKN" \
-  -d "{ \"state\": \"closed\" }" \
-  -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$MILESTONE_ID
-
-
-# create new milestone 
-curl -i -H "Authorization: token $TKN" \
-  -d "{ \"title\": \"$FUTURE_RELEASE\", \
-        \"state\": \"open\", \
-        \"description\": \"\" \
-        }" \
-  -X POST https://api.github.com/repos/checkstyle/eclipse-cs/milestones
-
-```
-
 # Update Eclipse Marketplace listing
 
 **Requires permission for the listing**
