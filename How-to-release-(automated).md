@@ -23,8 +23,7 @@ RELEASE=???
 FUTURE_RELEASE=???
 TKN=$(cat ~/.m2/token-checkstyle.txt)
 
-# undraft release
-#RELEASE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/releases/tags/$RELEASE | jq ".id")
+# create release based on tag
 curl -i -H "Authorization: token $TKN" \
   -d "{ \"tag_name\": \"$RELEASE\", \"body\": \"https://checkstyle.org/eclipse-cs/", \
         \"draft\": false,   \"prerelease\": false }" \
