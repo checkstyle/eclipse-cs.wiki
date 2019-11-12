@@ -24,14 +24,14 @@ FUTURE_RELEASE=???
 TKN=$(cat ~/.m2/token-checkstyle.txt)
 
 # undraft release
-RELEASE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/releases/tags/$RELEASE | jq ".id")
+#RELEASE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/releases/tags/$RELEASE | jq ".id")
 curl -i -H "Authorization: token $TKN" \
-  -d "{ \"body\": \"https://checkstyle.org/eclipse-cs/#\!/releasenotes\", \
+  -d "{ \"tag_name\": \"$RELEASE\", \"body\": \"https://checkstyle.org/eclipse-cs/", \
         \"draft\": false,   \"prerelease\": false }" \
-  -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/releases/$RELEASE_ID
+  -X POST https://api.github.com/repos/checkstyle/eclipse-cs/releases
 
 # close previous milestone
-MILESTONE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$RELEASE | jq ".number")
+MILESTONE_ID=$(curl -s -X GET https://api.github.com/repos/checkstyle/eclipse-cs/milestones?state=open | jq ".[0] | .number")
 curl -i -H "Authorization: token $TKN" \
   -d "{ \"state\": \"closed\" }" \
   -X PATCH https://api.github.com/repos/checkstyle/eclipse-cs/milestones/$MILESTONE_ID
