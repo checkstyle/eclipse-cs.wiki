@@ -8,7 +8,7 @@ This page describes the process to release a new eclipse-cs version.
 * Make sure you have github api auth token in file `~/.m2/token-checkstyle.txt`
 
 # Prepare and test release build
-1. Execute (takes about 8 min): `./release.sh X.XX.0 X.XX+1.0`
+1. Execute (takes about 8 min): `./release.sh X.XX.0 X.{XX+1}.0`
 where first argument is release version, and second is future release version.
 
 # Still manual but should be automated
