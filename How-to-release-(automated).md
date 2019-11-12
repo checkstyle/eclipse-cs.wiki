@@ -5,9 +5,11 @@ This page describes the process to release a new eclipse-cs version.
 * project can be built, make sure [Travis](https://travis-ci.org/checkstyle/eclipse-cs) is green
 * Make sure you have the [[bintray profile and API key|Bintray Maven settings]] in your settings.xml.
 * Make sure you have permissions on Bintray to the [eclipse-cs organization](https://bintray.com/eclipse-cs)
+* Make sure you have github api auth token in file `~/.m2/token-checkstyle.txt`
 
 # Prepare and test release build
-1. Execute (takes about 8 min): `./release.sh X.XX.0`
+1. Execute (takes about 8 min): `./release.sh X.XX.0 X.XX+1.0`
+where first argument is release version, and second is future release version.
 
 # Still manual but should be automated
 2. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> go to latest page in pagination, find folder "update-site-archive") , find recent uploaded file and add the update site archive file to the download list (most right column "Actions" -> "Show in download list").
