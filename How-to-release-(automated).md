@@ -25,7 +25,7 @@ TKN=$(cat ~/.m2/token-checkstyle.txt)
 
 # create release based on tag
 curl -i -H "Authorization: token $TKN" \
-  -d "{ \"tag_name\": \"$RELEASE\", \"body\": \"https://checkstyle.org/eclipse-cs/", \
+  -d "{ \"tag_name\": \"$RELEASE\", \"body\": \"https://checkstyle.org/eclipse-cs/#"\!"/releasenotes/\", \
         \"draft\": false,   \"prerelease\": false }" \
   -X POST https://api.github.com/repos/checkstyle/eclipse-cs/releases
 
