@@ -7,7 +7,7 @@ This page describes the process to release a new eclipse-cs version.
 ```
 <server>
     <id>bintray</id>
-    <username>romani</username>
+    <username>your-bintray-account</username>
     <password>xxxxxxxxxxxxxxxxxxxxxxxxxxxxx</password>
     <!-- Get it here: https://bintray.com/profile/edit (section API Key) -->
 </server>
