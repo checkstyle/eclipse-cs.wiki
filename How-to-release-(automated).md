@@ -16,13 +16,13 @@ This page describes the process to release a new eclipse-cs version.
 * Make sure you have github api auth token in file `~/.m2/token-checkstyle.txt`
 
 # Prepare and test release build
-1. Print current version 
+1. Print previous version 
 ```
 xmlstarlet sel -N pom=http://maven.apache.org/POM/4.0.0 \
            -t -m pom:project -v pom:version pom.xml | sed "s/-SNAPSHOT//"
 ```
 2. Execute (takes about 8 min): `./release.sh X.XX.0 X.{XX+1}.0`
-where first argument is release version, and second is future release version.
+where first argument is release version(previous version + 1), and second is future release version.
 
 # Still manual but should be automated
 3. Go to https://bintray.com/eclipse-cs/eclipse-cs/update-site-archive (Files tab -> go to latest page in pagination, find folder "update-site-archive") , find recent uploaded file and add the update site archive file to the download list (most right column "Actions" -> "Show in download list").
