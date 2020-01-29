@@ -12,6 +12,33 @@ This page describes the process to release a new eclipse-cs version.
     <!-- Get it here: https://bintray.com/profile/edit (section API Key) -->
 </server>
 ```
+* Make sure you have "bintray" profile in settings.xml (required for deployment)
+```
+      <profile>
+        <id>bintray</id>
+        <repositories>
+            <repository>
+                <snapshots>
+                    <enabled>false</enabled>
+                </snapshots>
+                <id>central</id>
+                <name>bintray</name>
+                <url>https://jcenter.bintray.com</url>
+            </repository>
+        </repositories>
+        <pluginRepositories>
+            <pluginRepository>
+                <snapshots>
+                    <enabled>false</enabled>
+                </snapshots>
+                <id>central</id>
+                <name>bintray-plugins</name>
+                <url>https://jcenter.bintray.com</url>
+            </pluginRepository>
+        </pluginRepositories>
+      </profile>
+
+```
 * Make sure you have permissions on Bintray to the [eclipse-cs organization](https://bintray.com/eclipse-cs)
 * Make sure you have github api auth token in file `~/.m2/token-checkstyle.txt`
 
