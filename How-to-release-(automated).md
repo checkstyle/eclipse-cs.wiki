@@ -4,6 +4,14 @@ This page describes the process to release a new eclipse-cs version.
 * eclipse-cs Git repo is cloned
 * project can be built, make sure [Travis](https://travis-ci.org/checkstyle/eclipse-cs) is green
 * Make sure you have the [[bintray profile and API key|Bintray Maven settings]] in your settings.xml.
+```
+<server>
+    <id>bintray</id>
+    <username>romani</username>
+    <password>xxxxxxxxxxxxxxxxxxxxxxxxxxxxx</password>
+    <!-- Get it here: https://bintray.com/profile/edit (section API Key) -->
+</server>
+```
 * Make sure you have permissions on Bintray to the [eclipse-cs organization](https://bintray.com/eclipse-cs)
 * Make sure you have github api auth token in file `~/.m2/token-checkstyle.txt`
 
